@@ -145,8 +145,12 @@
     playAnother: ['Play another season', '再玩一季'], close: ['Close', '關閉'],
     resetConfirm: ['Delete your saved season and start over?', '要刪除存檔、從頭開始嗎？'],
 
-    // about
-    about_html: ['', '']
+    // photos + purpose
+    photo: ['Photo', '照片'],
+    credits_h: ['📷 Photo credits', '📷 照片來源'],
+    credits_p: ['Species photos come from Wikimedia Commons and are used under their free licences (public domain or Creative Commons). Click a name to see the original.', '鯨豚照片來自維基共享資源（Wikimedia Commons），依各自的自由授權使用（公有領域或創用 CC）。點名字可以看原圖。'],
+    purpose: ['<b>Why this game?</b> AI predictions are everywhere: weather apps, loan checks, exam scores. They can look perfect and still be wrong. Here you make real decisions with an AI helper, and learn when to trust it and when to check it.',
+      '<b>這個遊戲想讓你學到什麼？</b>AI 預測已經無所不在：天氣 App、貸款審核、成績預測……它們可能看起來完美，卻是錯的。在這裡你要靠 AI 助理做真實的決定，學會什麼時候可以相信它、什麼時候要檢查它。']
   };
 
   const BOTS = {

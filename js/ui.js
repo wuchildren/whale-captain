@@ -190,7 +190,7 @@
       ${r.trips.map(t => `<tr><td>${t.time}</td><td class="num">${t.pax}</td><td class="num">${t.wave.toFixed(1)} m</td>
         <td>${t.incident ? `<span class="tag t-closed">${T('accident')}</span> ` : ''}${t.spotted ? t.species.map(s => `${SP[s].icon} ${L.spName(SP[s])}`).join(L.zh() ? '、' : ', ') : `<span class="tag t-sick">${T('noSight')}</span>`}${t.seasick ? ` <span class="tag t-sick">${T('seasickGuests')}</span>` : ''}</td>
         <td class="num">${Math.round(t.sat)}</td></tr>`).join('')}</table>`}
-      ${newSp.length ? `<div class="alert green" style="margin-top:10px">${T('newSp', newSp.map(s => SP[s].icon + ' ' + L.spName(SP[s]) + ' ' + L.spSub(SP[s])).join(L.zh() ? '、' : ', '))}</div>` : ''}
+      ${newSp.length ? `<div class="alert green" style="margin-top:10px">${T('newSp', '')}<div class="newsp">${newSp.map(s => `<figure><img src="img/${s}.jpg" alt="${esc(L.spName(SP[s]))}"><figcaption><b>${L.spName(SP[s])}</b><br><span class="small muted">${L.spSub(SP[s])}</span></figcaption></figure>`).join('')}</div></div>` : ''}
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h3>${T('money_h')}</h3>
           <div class="row between small"><span>${T('tickets')}</span><b class="pos">${money(r.revenue)}</b></div>
@@ -316,7 +316,14 @@
     const dex = S ? S.dex : {};
     el.innerHTML = `<div class="card"><h3>${T('dex_h')} <small>${T('dex_sub', Object.keys(dex).length, W.SPECIES.length)}</small></h3>
       <p class="small muted">${T('dex_p', term('kuroshio', T('kuroshioT')))}</p></div>
-      <div class="dex" style="margin-top:14px">${W.SPECIES.map(s => { const n = dex[s.id] || 0; return `<div class="card sp ${n ? '' : 'locked'}"><div class="ic">${s.icon}</div><div class="nm"><b>${n ? L.spName(s) : '???'}</b><br>${n ? L.spSub(s) : T('notSeen')}</div>${s.rare ? `<span class="tag t-gold">${T('rare')}</span> ` : ''}${n ? `<span class="tag t-info">${T('seenN', n)}</span><p class="small">${esc(L.spFact(s))}</p>` : ''}</div>`; }).join('')}</div>`;
+      <div class="dex" style="margin-top:14px">${W.SPECIES.map(s => { const n = dex[s.id] || 0; return `<div class="card sp ${n ? '' : 'locked'}">${photo(s, !n)}<div class="nm"><b>${n ? L.spName(s) : '???'}</b><br>${n ? L.spSub(s) : T('notSeen')}</div>${s.rare ? `<span class="tag t-gold">${T('rare')}</span> ` : ''}${n ? `<span class="tag t-info">${T('seenN', n)}</span><p class="small">${esc(L.spFact(s))}</p>${credit(s.id)}` : ''}</div>`; }).join('')}</div>`;
+  }
+  function photo(s, locked) {
+    return `<div class="ph"><img src="img/${s.id}.jpg" alt="${locked ? T('notSeen') : esc(L.spName(s))}" loading="lazy"></div>`;
+  }
+  function credit(id) {
+    const c = (window.PHOTOS || {})[id]; if (!c) return '';
+    return `<div class="credit">${T('photo')}: <a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.artist)}</a> · ${esc(c.license)}</div>`;
   }
 
   // ---------- rivals ----------
@@ -392,6 +399,8 @@
       <div class="card"><h3>🛠️ How it is built</h3>
         <p class="small">Plain HTML, CSS and JavaScript, no server. <code>tools/build_data.py</code> downloads the sea data. The models are trained in your browser when the page opens: logistic regression for the assistant, one-step Q-learning for the rivals. Progress is saved in this browser only.</p>
         <button class="btn ghost" id="resetBtn">🗑️ Reset my saved game</button></div></div>`;
+    $('#tab-about').insertAdjacentHTML('beforeend', `<div class="card" style="margin-top:14px"><h3>${T('credits_h')}</h3><p class="small muted">${T('credits_p')}</p>
+      <table>${W.SPECIES.map(s => { const c = (window.PHOTOS || {})[s.id] || {}; return `<tr><td class="small">${L.spName(s)}</td><td class="small"><a href="${esc(c.page || '#')}" target="_blank" rel="noopener">${esc(c.artist || '')}</a></td><td class="small">${esc(c.license || '')}</td></tr>`; }).join('')}</table></div>`);
     $('#resetBtn').onclick = () => { if (confirm(T('resetConfirm'))) { G.clear(); renderAll(); showStart(); } };
   }
 
@@ -408,6 +417,7 @@
   function showStart() {
     const S = G.state;
     open(`<h2>🐋 ${T('title')}</h2><p class="muted">${T('subtitle')} · ${T('start_p')}</p>
+      <div class="alert green small" style="margin-bottom:12px">${T('purpose')}</div>
       ${S && !S.done ? `<div class="alert" style="margin:10px 0">${T('inProgress', S.dayIdx + 1)} <button class="btn" id="cont" style="margin-left:8px">${T('cont')}</button></div>` : ''}
       <label class="small muted">${T('cname')}</label><input type="text" id="cname" maxlength="28" value="${esc((S && S.company) || (L.zh() ? '花蓮藍潮賞鯨' : 'Hualien Blue Tides'))}">
       <div class="seasons">${W.SEASONS.map(s => { const [nm, bl] = L.season(s.id); return `<button class="season ${s.id === chosenSeason ? 'on' : ''}" data-s="${s.id}"><b>${nm}</b><span class="small muted">${L.zh() ? s.name : s.zh} · ${s.from.slice(0, 7)} · ${s.days} ${T('days')}</span><div class="small">${bl}</div></button>`; }).join('')}</div>
