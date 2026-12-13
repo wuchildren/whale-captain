@@ -10,8 +10,9 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo">🐋</span><div><b>Whale-Watch Captain</b><small>花蓮賞鯨船長</small></div></div>
+  <div class="brand"><span class="logo">🐋</span><div><b id="brandTitle">Whale-Watch Captain</b><small id="brandSub">花蓮賞鯨船長</small></div></div>
   <div class="stats" id="stats"></div>
+  <div class="hbtns"><button class="btn ghost" id="helpBtn">❓ How to play</button><button class="btn ghost" id="langBtn">中文</button></div>
 </header>
 
 <nav class="tabs" id="tabs">
@@ -36,11 +37,12 @@
 
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 
-<footer class="foot">Real sea data: Open-Meteo (ERA5 / marine). Trip outcomes are simulated from published sighting rates. A class project for Introduction to AI, NDHU. Not affiliated with any whale-watching company.</footer>
+<footer class="foot" id="footText"></footer>
 
 <script src="data/sea.js"></script>
 <script src="js/model.js"></script>
 <script src="js/ai.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/glossary.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/ui.js"></script>

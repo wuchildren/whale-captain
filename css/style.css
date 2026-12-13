@@ -120,3 +120,10 @@ canvas { width: 100%; display: block; }
 .alert.green { border-color: var(--green); background: rgba(91,227,154,.1); }
 
 .foot { color: var(--muted); font-size: 12px; text-align: center; padding: 18px; border-top: 1px solid var(--line); }
+
+.hbtns { display: flex; gap: 6px; }
+.hbtns .btn { padding: 6px 12px; font-size: 13px; }
+.tip { border-color: var(--teal); background: linear-gradient(180deg, rgba(55,209,196,.16), rgba(55,209,196,.06)); }
+.tip .btn { padding: 8px 14px; }
+ol.tut { padding-left: 22px; }
+ol.tut li { margin: 10px 0; line-height: 1.6; }
