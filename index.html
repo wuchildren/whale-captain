@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whale-Watch Captain · 花蓮賞鯨船長</title>
+<meta name="description" content="Run a Hualien whale-watching company through a real season of sea data, with an AI assistant you must learn to check.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐋</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🐋</span><div><b>Whale-Watch Captain</b><small>花蓮賞鯨船長</small></div></div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="captain" class="on">⛵ Captain</button>
+  <button data-tab="chart">🌊 Sea chart</button>
+  <button data-tab="ailab">🤖 AI Lab</button>
+  <button data-tab="dex">🐬 Species</button>
+  <button data-tab="rivals">🏁 Rivals</button>
+  <button data-tab="glossary">📘 Glossary</button>
+  <button data-tab="about">ℹ️ About</button>
+</nav>
+
+<main>
+  <section id="tab-captain" class="tab on"></section>
+  <section id="tab-chart" class="tab"></section>
+  <section id="tab-ailab" class="tab"></section>
+  <section id="tab-dex" class="tab"></section>
+  <section id="tab-rivals" class="tab"></section>
+  <section id="tab-glossary" class="tab"></section>
+  <section id="tab-about" class="tab"></section>
+</main>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+
+<footer class="foot">Real sea data: Open-Meteo (ERA5 / marine). Trip outcomes are simulated from published sighting rates. A class project for Introduction to AI, NDHU. Not affiliated with any whale-watching company.</footer>
+
+<script src="data/sea.js"></script>
+<script src="js/model.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
