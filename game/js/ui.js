@@ -190,7 +190,7 @@
       ${r.trips.map(t => `<tr><td>${t.time}</td><td class="num">${t.pax}</td><td class="num">${t.wave.toFixed(1)} m</td>
         <td>${t.incident ? `<span class="tag t-closed">${T('accident')}</span> ` : ''}${t.spotted ? t.species.map(s => `${SP[s].icon} ${L.spName(SP[s])}`).join(L.zh() ? '、' : ', ') : `<span class="tag t-sick">${T('noSight')}</span>`}${t.seasick ? ` <span class="tag t-sick">${T('seasickGuests')}</span>` : ''}</td>
         <td class="num">${Math.round(t.sat)}</td></tr>`).join('')}</table>`}
-      ${newSp.length ? `<div class="alert green" style="margin-top:10px">${T('newSp', '')}<div class="newsp">${newSp.map(s => `<figure><img src="img/${s}.jpg" alt="${esc(L.spName(SP[s]))}"><figcaption><b>${L.spName(SP[s])}</b><br><span class="small muted">${L.spSub(SP[s])}</span></figcaption></figure>`).join('')}</div></div>` : ''}
+      ${newSp.length ? `<div class="alert green" style="margin-top:10px">${T('newSp', '')}<div class="newsp">${newSp.map(s => `<figure><img src="../img/${s}.jpg" alt="${esc(L.spName(SP[s]))}"><figcaption><b>${L.spName(SP[s])}</b><br><span class="small muted">${L.spSub(SP[s])}</span></figcaption></figure>`).join('')}</div></div>` : ''}
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h3>${T('money_h')}</h3>
           <div class="row between small"><span>${T('tickets')}</span><b class="pos">${money(r.revenue)}</b></div>
@@ -319,7 +319,7 @@
       <div class="dex" style="margin-top:14px">${W.SPECIES.map(s => { const n = dex[s.id] || 0; return `<div class="card sp ${n ? '' : 'locked'}">${photo(s, !n)}<div class="nm"><b>${n ? L.spName(s) : '???'}</b><br>${n ? L.spSub(s) : T('notSeen')}</div>${s.rare ? `<span class="tag t-gold">${T('rare')}</span> ` : ''}${n ? `<span class="tag t-info">${T('seenN', n)}</span><p class="small">${esc(L.spFact(s))}</p>${credit(s.id)}` : ''}</div>`; }).join('')}</div>`;
   }
   function photo(s, locked) {
-    return `<div class="ph"><img src="img/${s.id}.jpg" alt="${locked ? T('notSeen') : esc(L.spName(s))}" loading="lazy"></div>`;
+    return `<div class="ph"><img src="../img/${s.id}.jpg" alt="${locked ? T('notSeen') : esc(L.spName(s))}" loading="lazy"></div>`;
   }
   function credit(id) {
     const c = (window.PHOTOS || {})[id]; if (!c) return '';
